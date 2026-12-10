@@ -78,11 +78,15 @@ const buttonClasses = computed(() => [
   `button-size-${resolvedSize.value}`,
   {
     "button-icon-only": props.onlyIcon,
+    "button-loading": isLoading.value,
     "button-textual": isTextButton.value
   }
 ]);
 
-const accessibleLabel = computed(() => (props.onlyIcon ? props.ariaLabel || props.label : undefined));
+// Icon-only buttons and loading buttons (label is visually hidden) need an explicit accessible name.
+const accessibleLabel = computed(() =>
+  props.onlyIcon || isLoading.value ? props.ariaLabel || props.label : undefined
+);
 
 const iconStrokeWidth = computed(() => (resolvedSize.value === "extra-small" ? 1.75 : 2));
 const iconSize = computed(() => {
@@ -103,10 +107,10 @@ const leadingName = computed<ButtonIcon>(() => props.leadingIcon ?? shorthandIco
 const trailingName = computed<ButtonIcon>(() => (props.onlyIcon ? "none" : props.trailingIcon ?? shorthandIcon("trailing")));
 
 const hasLeading = computed(
-  () => !isLoading.value && (leadingName.value !== "none" || !!slots["leading-icon"] || (props.onlyIcon && !!slots.icon))
+  () => (leadingName.value !== "none" || !!slots["leading-icon"] || (props.onlyIcon && !!slots.icon))
 );
 const hasTrailing = computed(
-  () => !isLoading.value && !props.onlyIcon && (trailingName.value !== "none" || !!slots["trailing-icon"])
+  () => !props.onlyIcon && (trailingName.value !== "none" || !!slots["trailing-icon"])
 );
 </script>
 
@@ -116,10 +120,11 @@ const hasTrailing = computed(
     :data-state="state"
     :disabled="isDisabled"
     :aria-label="accessibleLabel"
+    :aria-busy="isLoading || undefined"
     type="button"
   >
     <span v-if="isLoading" class="button-spinner" aria-hidden="true" />
-    <span v-else-if="hasLeading" class="button-icon" aria-hidden="true">
+    <span v-if="hasLeading" class="button-icon" aria-hidden="true">
       <slot v-if="onlyIcon && $slots.icon" name="icon" />
       <slot v-else-if="$slots['leading-icon']" name="leading-icon" />
       <svg v-else :width="iconSize" :height="iconSize" viewBox="0 0 16 16" fill="none">
@@ -207,9 +212,18 @@ const hasTrailing = computed(
   justify-content: center;
 }
 
+/* Loading: only the spinner is visible, centred on the button in full colour.
+   Label and icons stay in the layout (hidden) so the button keeps its width. */
+.button-loading > :not(.button-spinner) {
+  visibility: hidden;
+}
+
 .button-spinner {
-  inline-size: 1em;
-  block-size: 1em;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 1rem;
+  block-size: 1rem;
   border-radius: 999px;
   border: 2px solid currentColor;
   border-right-color: transparent;
@@ -433,9 +447,18 @@ const hasTrailing = computed(
 }
 
 .button-root[data-state="disabled"],
-.button-root[data-state="loading"],
 .button-root:disabled {
   --button-opacity: 0.48;
+}
+
+.button-root[data-state="loading"] {
+  --button-opacity: 1;
+  cursor: progress;
+}
+
+.button-size-extra-small .button-spinner {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
 }
 
 .button-variant-primary:disabled:not([data-state="loading"]),

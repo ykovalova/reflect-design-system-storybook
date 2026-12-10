@@ -88,6 +88,12 @@ Branch `Marika-button`.
 
 ### Changed
 
+- **Button loading state shows only the spinner, in full colour** (`src/components/Button/Button.vue`), matching
+  Figma (parity review note 02). The label and icons are hidden but stay in the layout, so the button keeps its
+  width; the spinner (16px, 12px for extra small) is centred on the button. Loading no longer fades the button to
+  48% opacity. A loading button gets `aria-busy="true"` and keeps its label as `aria-label`, because the visually
+  hidden label otherwise leaves it without an accessible name.
+
 - **Checkbox, Toggle and Badge stories use the Button docs layout**: a `Variant matrix` story (docs page with
   eyebrow and heading, one `type-card` per Figma variant, labelled cells for every state) replaces the
   plain grids. Checkbox: 3 variant cards x 5 states; Toggle: 2 variant cards x State / On-Off (12 variants);
