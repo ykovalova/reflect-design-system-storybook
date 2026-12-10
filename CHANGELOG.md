@@ -88,6 +88,16 @@ Branch `Marika-button`.
 
 ### Changed
 
+- **Primary and Primary Danger use 12px inline padding** (`src/components/Button/Button.vue`), per Figma (parity
+  review note 06), like the other variants; it was 16px in Medium. The icon-label gap stays 8px. In Figma, the
+  Primary Small Default variant had a 6px gap (8px in every other state) and was corrected to 8px.
+- **Primary and Primary Danger draw a 1px border from the `Border/Action` tokens** (`src/components/Button/Button.vue`)
+  for Default, Hover and Pressed, per Figma (parity review note 07); it was transparent. In Figma, seven Primary
+  Danger variants had their border bound to `Background/Action/Danger/*` instead of `Border/Action/Danger/*`. They
+  were rebound, which also fixes the darker outline on the Medium icon-only Default variant.
+- **Primary Danger icon-only buttons use a 4px radius instead of a circle**
+  (`src/components/Button/Button.vue`), per Figma (parity review note 05). Primary icon-only stays a circle, as in
+  Figma.
 - **Button icons are 16px in Small, matching Medium** (`src/components/Button/Button.vue`), per Figma (parity
   review note 03); Extra small stays 12px. The size now also applies to custom icons passed through the
   `icon`, `leading-icon` and `trailing-icon` slots, through a `--button-icon-size` contract. The Figma component

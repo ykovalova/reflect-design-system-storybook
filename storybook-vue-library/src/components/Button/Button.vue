@@ -286,16 +286,21 @@ const hasTrailing = computed(
 .button-variant-primary,
 .button-variant-primary-danger {
   --button-font-weight: var(--font-weight-semibold);
+  /* Figma: 12px inline padding in Medium and Small, like the other variants. */
+  --button-padding-inline: var(--space-12);
 }
 
+/* Figma: 1px inside border in the Border/Action token for the current state (same colour as the fill). */
 .button-variant-primary {
   --button-background: var(--color-action-primary-default);
   --button-color: var(--color-action-on-action-default);
+  --button-border-color: var(--color-border-action-primary-default);
 }
 
 .button-variant-primary-danger {
   --button-background: var(--color-action-danger-default);
   --button-color: var(--color-action-on-action-default);
+  --button-border-color: var(--color-border-action-danger-default);
 }
 
 /* Figma "Secondary": white fill, neutral border and text. Hover and pressed darken fill and border;
@@ -339,6 +344,7 @@ const hasTrailing = computed(
   --button-line-height: var(--line-body-2);
 }
 
+.button-variant-primary-danger.button-icon-only,
 .button-variant-secondary.button-icon-only,
 .button-variant-secondary-danger.button-icon-only,
 .button-variant-tertiary-danger.button-icon-only {
@@ -400,11 +406,13 @@ const hasTrailing = computed(
 .button-variant-primary[data-state="hover"]:not(:disabled),
 .button-variant-primary:not(:disabled):hover {
   --button-background: var(--color-action-primary-hover);
+  --button-border-color: var(--color-border-action-primary-hover);
 }
 
 .button-variant-primary-danger[data-state="hover"]:not(:disabled),
 .button-variant-primary-danger:not(:disabled):hover {
   --button-background: var(--color-action-danger-hover);
+  --button-border-color: var(--color-border-action-danger-hover);
 }
 
 .button-variant-secondary[data-state="hover"]:not(:disabled),
@@ -441,10 +449,12 @@ const hasTrailing = computed(
 
 .button-variant-primary[data-state="pressed"]:not(:disabled) {
   --button-background: var(--color-action-primary-pressed);
+  --button-border-color: var(--color-border-action-primary-pressed);
 }
 
 .button-variant-primary-danger[data-state="pressed"]:not(:disabled) {
   --button-background: var(--color-action-danger-pressed);
+  --button-border-color: var(--color-border-action-danger-pressed);
 }
 
 .button-variant-secondary[data-state="pressed"]:not(:disabled) {
