@@ -88,6 +88,9 @@ Branch `Marika-button`.
 
 ### Changed
 
+- **Primary Danger icon-only buttons use a 4px radius instead of a circle**
+  (`src/components/Button/Button.vue`), per Figma (parity review note 05). Primary icon-only stays a circle, as in
+  Figma.
 - **Button icons are 16px in Small, matching Medium** (`src/components/Button/Button.vue`), per Figma (parity
   review note 03); Extra small stays 12px. The size now also applies to custom icons passed through the
   `icon`, `leading-icon` and `trailing-icon` slots, through a `--button-icon-size` contract. The Figma component

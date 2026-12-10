@@ -339,6 +339,7 @@ const hasTrailing = computed(
   --button-line-height: var(--line-body-2);
 }
 
+.button-variant-primary-danger.button-icon-only,
 .button-variant-secondary.button-icon-only,
 .button-variant-secondary-danger.button-icon-only,
 .button-variant-tertiary-danger.button-icon-only {
