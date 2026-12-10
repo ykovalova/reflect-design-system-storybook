@@ -88,6 +88,13 @@ Branch `Marika-button`.
 
 ### Changed
 
+- **Button icons are 16px in Small, matching Medium** (`src/components/Button/Button.vue`), per Figma (parity
+  review note 03); Extra small stays 12px. The size now also applies to custom icons passed through the
+  `icon`, `leading-icon` and `trailing-icon` slots, through a `--button-icon-size` contract. The Figma component
+  description, which said 14px for Small, was corrected to match the canvas.
+- **Primary and Primary Danger labels use Semi Bold (600)** (`src/components/Button/Button.vue`), per Figma (parity
+  review note 04). Other variants keep Medium (500). `src/tokens/figma-mapping.md` marks the button weight as
+  resolved.
 - **Button loading state shows only the spinner, in full colour** (`src/components/Button/Button.vue`), matching
   Figma (parity review note 02). The label and icons are hidden but stay in the layout, so the button keeps its
   width; the spinner (16px, 12px for extra small) is centred on the button. Loading no longer fades the button to
