@@ -28,7 +28,7 @@ source ./bin/activate-local-node.sh
 | [WORKFLOW.md](WORKFLOW.md) | Transfer workflow steps and status definitions |
 | [docs/design-system.md](docs/design-system.md) | Token architecture, naming rules, component transfer rules |
 | [docs/storybook.md](docs/storybook.md) | Story organization, patterns, and conventions |
-| [docs/semantic-color-spec.html](docs/semantic-color-spec.html) | The semantic colour layer — mirrors the `Semantic` collection in Figma. Authoritative for structure; the CSS is generated into `semantic-colors.generated.css`, but `foundations.ts` and the Button have not migrated yet |
+| [docs/semantic-color-spec.html](docs/semantic-color-spec.html) | The semantic colour layer — mirrors the `Semantic` collection in Figma. Authoritative for structure; the CSS is generated into `semantic-colors.generated.css`, but `foundations.ts` has not migrated yet (the Button has) |
 | [src/tokens/semantic-token-map.md](src/tokens/semantic-token-map.md) | Every semantic token, its primitive alias, and when to use it — plus the old-token → new-token migration map |
 | [src/tokens/figma-mapping.md](src/tokens/figma-mapping.md) | Figma ↔ code parity — living audit trail |
 
