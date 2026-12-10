@@ -108,8 +108,8 @@ Figma exposes 12 radius primitives. Code has 4 semantic aliases. Only `r-8` has 
 | `Typography/Caption/Caption field` | `--font-caption-field`, `--line-caption-field` | Approved |
 | `Typography/Tooltip/Tooltip` | `--font-tooltip`, `--line-tooltip` | Approved |
 | `Typography/Button/Large` | `--font-button-large`, `--line-button-large` | Needs approval — Figma is Semibold 16/16; code is weight 500, line-height 24px |
-| `Typography/Button/Medium` | `--font-button-medium`, `--line-button-medium` | Needs approval — Figma is Semibold 14/16; code is weight 500 |
-| `Typography/Button/Small` | `--font-button-small`, `--line-button-small` | Needs approval — Figma is Semibold 12/16; code is weight 500 |
+| `Typography/Button/Medium` | `--font-button-medium`, `--line-button-medium` | Verified for Button — Primary and Primary Danger labels use Semibold 600 (14/16); other variants use Medium 500 |
+| `Typography/Button/Small` | `--font-button-small`, `--line-button-small` | Verified for Button — Primary and Primary Danger labels use Semibold 600 (12/16); other variants use Medium 500 |
 
 ### Shadows
 
@@ -170,7 +170,7 @@ Items that are unresolved and may block future transfers. Resolve before the nex
 | `Radius/full` (new primitive, `9999`) vs `Radius/r-64` vs `--radius-pill` | `999px` | `r-64: 64px`, `full: 9999px` | Figma now has two candidates for "pill" radius — clarify with design which one code's `--radius-pill` should track |
 | `--radius-md`, `--radius-lg` | `14px`, `20px` | No equivalent | Raise with design: should these become Figma variables? |
 | Radius primitives `r-0` → `r-48` | — | 12 variables | Defer until Figma exposes as a navigable collection |
-| `Typography/Button/*` weights | `font-weight: 500` | Semibold (600) | Confirm correct weight with design; update code or document intentional divergence |
+| `Typography/Button/*` weights | Primary / Primary Danger: `600`; others: `500` | Semibold (600) on Primary / Primary Danger | Resolved — Button sets weight per variant to match Figma |
 | `Focus state` effect | Single 4px shadow | Two rings (3px + 1px) | Align focus shadow treatment with Figma spec |
 | **Code syntax for camelCase segments** | — | `OnSolid`, `OnStatus`, `OnNeutral`, `DangerGhost` each carry an explicit WEB code-syntax string | Read the stored syntax rather than deriving it — the naming rule gives `onsolid`, Figma may hold `on-solid`. Blocks CSS generation for the new layer |
 | `Overlay/Scrim` → `Other/Blanket` | — | Likely `rgba(91, 91, 100, 0.5)` (Gray/80 @ 50%), per the `Color/Focus/Blanket` row above | Confirm the two rows describe the same primitive before writing the scrim into CSS |

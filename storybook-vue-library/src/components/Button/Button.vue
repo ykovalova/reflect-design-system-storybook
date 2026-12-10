@@ -94,7 +94,8 @@ const iconSize = computed(() => {
     return 12;
   }
 
-  return resolvedSize.value === "small" ? 14 : 16;
+  // Figma: 16px icons for Medium and Small, 12px for Extra small.
+  return 16;
 });
 
 const shorthandIcon = (position: "leading" | "trailing"): ButtonIcon => {
@@ -212,6 +213,27 @@ const hasTrailing = computed(
   justify-content: center;
 }
 
+/* Icon size contract (Figma): 16px for Medium and Small, 12px for Extra small.
+   Applies to custom icons passed through slots too, so they match the built-in ones. */
+.button-root {
+  --button-icon-size: 1rem;
+}
+
+.button-size-extra-small {
+  --button-icon-size: 0.75rem;
+}
+
+.button-icon {
+  inline-size: var(--button-icon-size);
+  block-size: var(--button-icon-size);
+  flex-shrink: 0;
+}
+
+.button-icon :slotted(svg) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
 /* Loading: only the spinner is visible, centred on the button in full colour.
    Label and icons stay in the layout (hidden) so the button keeps its width. */
 .button-loading > :not(.button-spinner) {
@@ -258,6 +280,12 @@ const hasTrailing = computed(
   inline-size: var(--button-height);
   padding-inline: 0;
   border-radius: 50%;
+}
+
+/* Figma: Primary and Primary Danger labels use Inter Semi Bold (600); other variants use Medium (500). */
+.button-variant-primary,
+.button-variant-primary-danger {
+  --button-font-weight: var(--font-weight-semibold);
 }
 
 .button-variant-primary {
