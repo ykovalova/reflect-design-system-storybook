@@ -169,8 +169,8 @@ const hasTrailing = computed(
   --button-font-size: var(--font-button-medium);
   --button-line-height: var(--line-button-medium);
   --button-font-weight: var(--font-weight-medium);
-  --button-background: var(--color-action-primary-default);
-  --button-color: var(--color-action-on-action-default);
+  --button-background: var(--color-bg-action-primary-default);
+  --button-color: var(--color-text-on-solid-default);
   --button-border-color: transparent;
   --button-shadow: none;
   --button-opacity: 1;
@@ -221,6 +221,13 @@ const hasTrailing = computed(
 
 .button-size-extra-small {
   --button-icon-size: 0.75rem;
+}
+
+.button-icon,
+.button-spinner {
+  /* Icons and the loading spinner use their own Icon token where the variant sets one
+     (Figma Icon/OnSolid on Primary and Primary Danger); otherwise they follow the text colour. */
+  color: var(--button-icon-color, currentColor);
 }
 
 .button-icon {
@@ -292,14 +299,16 @@ const hasTrailing = computed(
 
 /* Figma: 1px inside border in the Border/Action token for the current state (same colour as the fill). */
 .button-variant-primary {
-  --button-background: var(--color-action-primary-default);
-  --button-color: var(--color-action-on-action-default);
+  --button-background: var(--color-bg-action-primary-default);
+  --button-color: var(--color-text-on-solid-default);
+  --button-icon-color: var(--color-icon-on-solid);
   --button-border-color: var(--color-border-action-primary-default);
 }
 
 .button-variant-primary-danger {
-  --button-background: var(--color-action-danger-default);
-  --button-color: var(--color-action-on-action-default);
+  --button-background: var(--color-bg-action-danger-default);
+  --button-color: var(--color-text-on-solid-default);
+  --button-icon-color: var(--color-icon-on-solid);
   --button-border-color: var(--color-border-action-danger-default);
 }
 
@@ -392,7 +401,7 @@ const hasTrailing = computed(
 }
 
 .button-variant-tertiary {
-  --button-color: var(--color-action-primary-default);
+  --button-color: var(--color-text-action-default);
 }
 
 .button-textual {
@@ -405,13 +414,13 @@ const hasTrailing = computed(
 
 .button-variant-primary[data-state="hover"]:not(:disabled),
 .button-variant-primary:not(:disabled):hover {
-  --button-background: var(--color-action-primary-hover);
+  --button-background: var(--color-bg-action-primary-hover);
   --button-border-color: var(--color-border-action-primary-hover);
 }
 
 .button-variant-primary-danger[data-state="hover"]:not(:disabled),
 .button-variant-primary-danger:not(:disabled):hover {
-  --button-background: var(--color-action-danger-hover);
+  --button-background: var(--color-bg-action-danger-hover);
   --button-border-color: var(--color-border-action-danger-hover);
 }
 
@@ -448,12 +457,12 @@ const hasTrailing = computed(
 }
 
 .button-variant-primary[data-state="pressed"]:not(:disabled) {
-  --button-background: var(--color-action-primary-pressed);
+  --button-background: var(--color-bg-action-primary-pressed);
   --button-border-color: var(--color-border-action-primary-pressed);
 }
 
 .button-variant-primary-danger[data-state="pressed"]:not(:disabled) {
-  --button-background: var(--color-action-danger-pressed);
+  --button-background: var(--color-bg-action-danger-pressed);
   --button-border-color: var(--color-border-action-danger-pressed);
 }
 
@@ -510,6 +519,7 @@ const hasTrailing = computed(
   --button-background: var(--color-bg-action-disabled);
   --button-border-color: var(--color-border-action-disabled);
   --button-color: var(--color-text-disabled);
+  --button-icon-color: var(--color-icon-disabled);
 }
 
 .button-variant-tertiary[data-state="disabled"] {

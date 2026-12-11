@@ -88,6 +88,14 @@ Branch `Marika-button`.
 
 ### Changed
 
+- **Button uses semantic colour tokens only** (`src/components/Button/Button.vue`), per Figma (parity review note
+  08). Fills move from the legacy `--color-action-{primary,danger}-*` to `--color-bg-action-{primary,danger}-*`
+  (`Background/Action/*`), the label on Primary and Primary Danger from `--color-action-on-action-default` to
+  `--color-text-on-solid-default` (`Text/OnSolid/Default`), and the text-style tertiary to
+  `--color-text-action-default`. Icons and the loading spinner now take their own token through
+  `--button-icon-color`: `--color-icon-on-solid` (`Icon/OnSolid`) on Primary and Primary Danger,
+  `--color-icon-disabled` when disabled, and the text colour elsewhere. No visible change: computed colours of all
+  32 buttons in the Button stories match the previous build.
 - **Primary and Primary Danger use 12px inline padding** (`src/components/Button/Button.vue`), per Figma (parity
   review note 06), like the other variants; it was 16px in Medium. The icon-label gap stays 8px. In Figma, the
   Primary Small Default variant had a 6px gap (8px in every other state) and was corrected to 8px.
