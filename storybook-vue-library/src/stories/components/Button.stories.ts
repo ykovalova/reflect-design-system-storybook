@@ -14,6 +14,7 @@ const meta = {
         "primary",
         "secondary",
         "tertiary",
+        "link",
         "tertiary-modal",
         "primary-danger",
         "secondary-danger",
@@ -84,6 +85,7 @@ export const VariantMatrix: Story = {
         "secondary",
         "tertiary-modal",
         "tertiary",
+        "link",
         "primary-danger",
         "secondary-danger",
         "tertiary-danger"
@@ -169,6 +171,14 @@ export const Textual: Story = {
     size: "medium",
     icon: "arrow-right",
     iconPosition: "trailing"
+  }
+};
+
+export const Link: Story = {
+  args: {
+    label: "Learn more",
+    variant: "link",
+    size: "medium"
   }
 };
 

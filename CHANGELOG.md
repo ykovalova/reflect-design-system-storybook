@@ -13,6 +13,10 @@ Branch `Marika-button`.
 
 ### Added
 
+- **Button `link` variant** (`src/components/Button/Button.vue`), matching the Figma Link Button page: the
+  text-style tertiary with `--color-text-action-hover` and an underline on hover and pressed. New `Link` story;
+  `figma-mapping.md` updated.
+
 - **`Field` component** (`src/components/Field/`) and stories (`Components/Field`: Playground, Variant matrix,
   States, WithIcons, WithoutLabel, Required, ErrorMessage, Interactive) from the Figma Field set (`493:10744`).
   Native `input` with a linked `label`, `v-model` (`modelValue`), `size` (`medium` 40px | `small` 32px),
