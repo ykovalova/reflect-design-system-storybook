@@ -32,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const StateMatrix: Story = {
+export const VariantMatrix: Story = {
   render: () => ({
     components: { LinkButton },
     setup() {
