@@ -5,6 +5,7 @@ type ButtonVariant =
   | "primary"
   | "secondary"
   | "tertiary"
+  | "link"
   | "tertiary-modal"
   | "primary-danger"
   | "secondary-danger"
@@ -60,7 +61,7 @@ const ICON_PATHS: Record<Exclude<ButtonIcon, "none">, { d: string; join?: boolea
 
 const isLoading = computed(() => props.state === "loading");
 const isDisabled = computed(() => props.disabled || props.state === "disabled" || isLoading.value);
-const isTextButton = computed(() => props.variant === "tertiary");
+const isTextButton = computed(() => props.variant === "tertiary" || props.variant === "link");
 const isModalTertiary = computed(() => props.variant === "tertiary-modal");
 const supportsExtraSmall = computed(() => props.onlyIcon && isModalTertiary.value);
 
@@ -390,7 +391,8 @@ const hasTrailing = computed(
   border-radius: var(--button-radius);
 }
 
-.button-variant-tertiary {
+.button-variant-tertiary,
+.button-variant-link {
   --button-background: transparent;
   --button-border-color: transparent;
   --button-shadow: none;
@@ -400,7 +402,8 @@ const hasTrailing = computed(
   border-radius: 0;
 }
 
-.button-variant-tertiary {
+.button-variant-tertiary,
+.button-variant-link {
   --button-color: var(--color-text-action-default);
 }
 
@@ -447,8 +450,20 @@ const hasTrailing = computed(
 }
 
 .button-variant-tertiary[data-state="hover"]:not(:disabled),
-.button-variant-tertiary:not(:disabled):hover {
+.button-variant-tertiary:not(:disabled):hover,
+.button-variant-link[data-state="hover"]:not(:disabled),
+.button-variant-link:not(:disabled):hover {
   --button-color: var(--color-text-action-hover);
+}
+
+/* Figma "Link Button": the text-style tertiary plus an underline on hover and pressed. */
+.button-variant-link[data-state="hover"]:not(:disabled),
+.button-variant-link[data-state="pressed"]:not(:disabled),
+.button-variant-link:not(:disabled):hover,
+.button-variant-link:not(:disabled):active {
+  --button-color: var(--color-text-action-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .button-root[data-state="pressed"]:not(:disabled) {
@@ -521,7 +536,8 @@ const hasTrailing = computed(
   --button-icon-color: var(--color-icon-disabled);
 }
 
-.button-variant-tertiary[data-state="disabled"] {
+.button-variant-tertiary[data-state="disabled"],
+.button-variant-link[data-state="disabled"] {
   --button-opacity: 0.4;
 }
 
