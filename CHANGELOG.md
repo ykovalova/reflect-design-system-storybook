@@ -88,6 +88,9 @@ Branch `Marika-button`.
 
 ### Changed
 
+- **Button `tertiary` (text-style) no longer underlines** on hover/pressed (`src/components/Button/Button.vue`); hover
+  uses `--color-text-action-hover` (`Text/Action/Hover`) instead, matching the Figma Tertiary variant.
+
 - **Button uses semantic colour tokens only** (`src/components/Button/Button.vue`), per Figma (parity review note
   08). Fills move from the legacy `--color-action-{primary,danger}-*` to `--color-bg-action-{primary,danger}-*`
   (`Background/Action/*`), the label on Primary and Primary Danger from `--color-action-on-action-default` to

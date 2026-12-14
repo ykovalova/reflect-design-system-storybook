@@ -448,8 +448,7 @@ const hasTrailing = computed(
 
 .button-variant-tertiary[data-state="hover"]:not(:disabled),
 .button-variant-tertiary:not(:disabled):hover {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  --button-color: var(--color-text-action-hover);
 }
 
 .button-root[data-state="pressed"]:not(:disabled) {
