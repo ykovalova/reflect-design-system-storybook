@@ -13,7 +13,7 @@ const preview: Preview = {
     layout: "fullscreen",
     options: {
       storySort: {
-        order: ["Foundations", ["Colors", "Spacing", "Typography"], "Components", ["Button"]]
+        order: ["Foundations", ["Colors", "Spacing", "Typography"], "Components", ["Button", "Link Button"]]
       }
     }
   }

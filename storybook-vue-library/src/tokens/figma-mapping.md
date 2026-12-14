@@ -142,7 +142,7 @@ Rewired to consume the verified `Action/{Primary,Danger,Secondary}/{Default,Hove
 | `Variant=Primary` | `variant="primary"` | Filled action button |
 | `Variant=Secondary` | `variant="secondary"` | Outlined/subtle |
 | `Variant=Tertiary` | `variant="tertiary"` | Text-style, no underline |
-| Link Button page (`Button/Tertiary/…` loose components) | `variant="link"` | Text-style, underline on hover/pressed |
+| Link Button page (`Button/Tertiary/…` loose components) | `<LinkButton>` (`variant="link"` on Button) | Text-style, underline on hover/pressed |
 | `Variant=Tetriary (modals)` | `variant="tertiary-modal"` | Modal-specific tint treatment |
 | `Variant=Primary Danger` | `variant="primary-danger"` | |
 | `Variant=Secondary Danger` | `variant="secondary-danger"` | |
