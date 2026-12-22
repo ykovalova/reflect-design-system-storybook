@@ -47,7 +47,7 @@ export const Small: Story = {
   args: { size: "small" }
 };
 
-export const States: Story = {
+export const VariantMatrix: Story = {
   render: () => ({
     components: { FloatingButton },
     setup() {

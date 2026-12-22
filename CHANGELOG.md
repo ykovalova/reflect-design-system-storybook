@@ -92,6 +92,13 @@ Branch `Marika-button`.
 
 ### Changed
 
+- **Floating Button parity with Figma** (`src/components/FloatingButton/FloatingButton.vue`), per the RF-6086 review.
+  Icon and spinner use the Figma tokens (`--color-icon-on-solid`, `--color-icon-regular`, `--color-icon-disabled`)
+  instead of tokens that only resolve to the same colour; Opened / Pressed border moves from the raw `--color-gray-70`
+  to `--color-border-action-secondary-pressed` (`#5B5B64`). The plus icon matches Figma geometry (Medium 21.56px lines,
+  3px stroke; Small 17.97px, 2px), the loading indicator is the Figma two-arrow spinner (24px Medium, 20px Small), and
+  Opened / Focused drops the button border so only the focus ring shows. `States` story renamed `Variant Matrix`.
+
 - **Button `tertiary` (text-style) no longer underlines** on hover/pressed (`src/components/Button/Button.vue`); hover
   uses `--color-text-action-hover` (`Text/Action/Hover`) instead, matching the Figma Tertiary variant.
 
